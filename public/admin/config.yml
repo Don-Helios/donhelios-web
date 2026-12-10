@@ -1,0 +1,60 @@
+backend:
+  name: github
+  repo: Don-Helios/donhelios-web
+  branch: main
+  base_url: https://auth.donhelios.com
+  auth_endpoint: auth
+  site_domain: donhelios.com
+
+media_folder: "public/images"
+public_folder: "/images"
+site_url: https://donhelios.com
+
+collections:
+  - name: "blog"
+    label: "Blog Posts"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Short Summary", name: "description", widget: "string", required: false }
+      - { label: "Publish Date", name: "pubDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - label: "Language"
+        name: "lang"
+        widget: "select"
+        default: "en"
+        options:
+          - { label: "English", value: "en" }
+          - { label: "Español", value: "es" }
+      - { label: "Category", name: "category", widget: "string", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - { label: "Cover Image", name: "image", widget: "image", required: false }
+      - { label: "Author", name: "author", widget: "string", default: "Don Helios", required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "projects"
+    label: "Projects"
+    folder: "src/content/projects"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Short Summary", name: "description", widget: "string", required: false }
+      - { label: "Date", name: "pubDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - label: "Language"
+        name: "lang"
+        widget: "select"
+        default: "en"
+        options:
+          - { label: "English", value: "en" }
+          - { label: "Español", value: "es" }
+      - { label: "Category", name: "category", widget: "string", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - { label: "Cover Image", name: "image", widget: "image", required: false }
+      - { label: "GitHub Repo URL", name: "repoUrl", widget: "string", required: false }
+      - { label: "Live Demo URL", name: "liveUrl", widget: "string", required: false }
+      - { label: "Featured on Home", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Details", name: "body", widget: "markdown" }

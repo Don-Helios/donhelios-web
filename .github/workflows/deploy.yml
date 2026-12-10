@@ -1,113 +1,96 @@
-name: Deploy Jekyll Site to S3
+name: Build and Deploy Solarium to AWS S3
+
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
+
 permissions:
-  id-token: write   # Required for OIDC
+  id-token: write   # Required for AWS OIDC
   contents: read    # Required to checkout code
+
 env:
   AWS_REGION: us-east-2
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
-    
+
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-      
-    - name: Setup Ruby
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: '3.3'
-        bundler-cache: true
-        
-    - name: Add Linux platform to Gemfile.lock
-      run: |
-        bundle lock --add-platform x86_64-linux
-        
-    - name: Build Jekyll site
-      run: |
-        bundle exec jekyll build
-        
-    - name: Check site build results
-      run: |
-        echo "=== Site Build Analysis ==="
-        echo "Total files generated: $(find _site/ -type f | wc -l)"
-        echo "Total size: $(du -sh _site/)"
-        echo "File breakdown:"
-        find _site/ -type f | sed 's/.*\.//' | sort | uniq -c | sort -nr | head -10
-        
-    - name: Configure AWS credentials using OIDC
-      uses: aws-actions/configure-aws-credentials@v4
-      with:
-        role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-        role-session-name: GitHubActions-Jekyll-Deploy
-        aws-region: ${{ env.AWS_REGION }}
-        
-    - name: Preview S3 sync operations
-      run: |
-        echo "=== S3 Sync Preview ==="
-        echo "Operations that will be performed:"
-        aws s3 sync _site/ s3://${{ secrets.S3_BUCKET_NAME }} \
-          --delete \
-          --exclude "${{ secrets.EXCLUDE_FOLDER }}/*" \
-          --cache-control "public, max-age=86400" \
-          --dryrun > sync_preview.txt
-        
-        echo "Total operations: $(wc -l < sync_preview.txt)"
-        echo "Upload operations: $(grep -c "upload:" sync_preview.txt || echo 0)"
-        echo "Delete operations: $(grep -c "delete:" sync_preview.txt || echo 0)"
-        echo "First 15 operations:"
-        head -15 sync_preview.txt
-        
-        # Show file size distribution for uploads
-        echo "=== Files being uploaded ==="
-        grep "upload:" sync_preview.txt | head -10 || echo "No uploads found"
-        
-    - name: Deploy to S3
-      run: |
-        echo "=== Starting S3 Deployment ==="
-        aws s3 sync _site/ s3://${{ secrets.S3_BUCKET_NAME }} \
-          --delete \
-          --exclude "${{ secrets.EXCLUDE_FOLDER }}/*" \
-          --cache-control "public, max-age=86400"
-        echo "=== S3 Deployment Complete ==="
-        
-    - name: Estimate S3 request usage
-      run: |
-        echo "=== Request Usage Estimation ==="
-        # Count actual operations from the sync preview
-        UPLOAD_COUNT=$(grep -c "upload:" sync_preview.txt || echo 0)
-        DELETE_COUNT=$(grep -c "delete:" sync_preview.txt || echo 0)
-        TOTAL_REQUESTS=$((UPLOAD_COUNT + DELETE_COUNT))
-        
-        echo "Estimated S3 requests used in this deployment:"
-        echo "- Upload requests: $UPLOAD_COUNT"
-        echo "- Delete requests: $DELETE_COUNT"
-        echo "- Total requests: $TOTAL_REQUESTS"
-        echo "- Free tier remaining (approx): $((2000 - TOTAL_REQUESTS)) requests"
-        
-        # Warning if high usage
-        if [ $TOTAL_REQUESTS -gt 200 ]; then
-          echo "⚠️  WARNING: High request usage detected!"
-          echo "Consider optimizing your Jekyll build or deployment process"
-        fi
-        
-    - name: Invalidate CloudFront
-      run: |
-        # Use the distribution ID from secrets
-        DISTRIBUTION_ID="${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}"
-        
-        if [ ! -z "$DISTRIBUTION_ID" ]; then
-          echo "Invalidating CloudFront distribution: $DISTRIBUTION_ID"
-          aws cloudfront create-invalidation \
-            --distribution-id $DISTRIBUTION_ID \
-            --paths "/*"
-          echo "CloudFront invalidation created successfully"
-        else
-          echo "No CloudFront distribution ID provided in secrets"
-          echo "Please add CLOUDFRONT_DISTRIBUTION_ID to your repository secrets"
-        fi
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check Astro project
+        run: npm run check
+
+      - name: Build Astro site
+        run: npm run build
+
+      - name: Summarize build output
+        run: |
+          echo "Total files generated: $(find dist/ -type f | wc -l)"
+          echo "Total size: $(du -sh dist/)"
+
+      - name: Configure AWS credentials using OIDC
+        if: github.event_name != 'pull_request'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          role-session-name: GitHubActions-Solarium-Deploy
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Sync immutable hashed assets to S3
+        if: github.event_name != 'pull_request'
+        env:
+          BUCKET: ${{ secrets.S3_BUCKET_NAME }}
+        run: |
+          if [ -d "dist/_astro" ]; then
+            aws s3 sync dist/_astro/ "s3://${BUCKET}/_astro/" \
+              --delete \
+              --cache-control "public, max-age=31536000, immutable"
+          fi
+
+      - name: Deploy site to S3
+        if: github.event_name != 'pull_request'
+        env:
+          BUCKET: ${{ secrets.S3_BUCKET_NAME }}
+          EXCLUDE_FOLDER: ${{ secrets.EXCLUDE_FOLDER }}
+        run: |
+          EXCLUDE_ARGS=()
+          if [ -n "$EXCLUDE_FOLDER" ]; then
+            EXCLUDE_ARGS+=(--exclude "${EXCLUDE_FOLDER}/*" --exclude "${EXCLUDE_FOLDER}")
+          fi
+
+          aws s3 sync dist/ "s3://${BUCKET}" \
+            --delete \
+            --exclude "_astro/*" \
+            "${EXCLUDE_ARGS[@]}" \
+            --cache-control "public, max-age=300, must-revalidate"
+
+      - name: Invalidate CloudFront cache
+        if: github.event_name != 'pull_request'
+        env:
+          DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          if [ -n "$DISTRIBUTION_ID" ]; then
+            aws cloudfront create-invalidation \
+              --distribution-id "$DISTRIBUTION_ID" \
+              --paths "/*"
+          else
+            echo "CLOUDFRONT_DISTRIBUTION_ID secret not set; skipping invalidation."
+          fi

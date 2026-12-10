@@ -1,0 +1,76 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, getReadingTime } from '../utils/site';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, lang, category, image } = post.data;
+const readMins = getReadingTime(post.body);
+const excerpt =
+  description ||
+  (post.body ? post.body.replace(/[#*_>`\[\]()]/g, '').slice(0, 140).trim() + '…' : '');
+---
+
+<article
+  class="solar-card rounded-2xl overflow-hidden flex flex-col group"
+  data-lang={lang}
+>
+  <a href={`/blog/${post.id}/`} class="flex flex-col flex-1">
+    {
+      image ? (
+        <div class="aspect-[16/9] w-full overflow-hidden bg-zinc-900 border-b border-white/[0.06]">
+          <img
+            src={image}
+            alt={title}
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500"
+          />
+        </div>
+      ) : (
+        <div class="aspect-[16/9] w-full bg-gradient-to-br from-amber-500/15 via-zinc-900 to-zinc-950 border-b border-white/[0.06] flex items-center justify-center">
+          <span class="font-mono text-xs tracking-widest uppercase text-amber-400/60">
+            {category || 'Solarium Notes'}
+          </span>
+        </div>
+      )
+    }
+
+    <div class="p-5 flex flex-col flex-1">
+      <div class="flex items-center justify-between gap-2 text-xs font-mono text-zinc-400 mb-3">
+        <div class="flex items-center gap-2">
+          <span
+            class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/20 uppercase"
+          >
+            {lang}
+          </span>
+          {category && <span class="text-zinc-400 truncate">{category}</span>}
+        </div>
+        <span>{readMins} min</span>
+      </div>
+
+      <h3
+        class="text-lg font-semibold text-zinc-100 group-hover:text-amber-300 transition leading-snug mb-2"
+      >
+        {title}
+      </h3>
+
+      {
+        excerpt && (
+          <p class="text-sm text-zinc-400 leading-relaxed line-clamp-3 mb-4 flex-1">
+            {excerpt}
+          </p>
+        )
+      }
+
+      <div class="pt-3 mt-auto border-t border-white/[0.05] flex items-center justify-between text-xs text-zinc-500">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
+        <span class="text-amber-400/80 group-hover:translate-x-0.5 transition">
+          {lang === 'es' ? 'Leer →' : 'Read →'}
+        </span>
+      </div>
+    </div>
+  </a>
+</article>

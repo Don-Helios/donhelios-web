@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const enCount = posts.filter((p) => p.data.lang === 'en').length;
+const esCount = posts.filter((p) => p.data.lang === 'es').length;
+---
+
+<BaseLayout title="Blog" description="Tech notes, cloud experiments, and personal essays in English and Spanish.">
+  <section class="py-6 sm:py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-amber-400/80 mb-2">
+          Writing
+        </p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-zinc-50 mb-3">Blog</h1>
+        <p class="text-zinc-400 max-w-xl">
+          Notes on AWS, DevOps, software experiments, and occasional essays — written in whichever
+          language fits the thought.
+        </p>
+      </div>
+
+      <!-- Language filter -->
+      <div
+        class="inline-flex items-center p-1 rounded-xl bg-[#11131a] border border-white/[0.07] self-start"
+        role="group"
+        aria-label="Filter posts by language"
+      >
+        <button
+          type="button"
+          data-filter="all"
+          class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono transition bg-amber-500/15 text-amber-300 border border-amber-500/25"
+        >
+          All ({posts.length})
+        </button>
+        <button
+          type="button"
+          data-filter="en"
+          class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono transition text-zinc-400 hover:text-zinc-100 border border-transparent"
+        >
+          EN ({enCount})
+        </button>
+        <button
+          type="button"
+          data-filter="es"
+          class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono transition text-zinc-400 hover:text-zinc-100 border border-transparent"
+        >
+          ES ({esCount})
+        </button>
+      </div>
+    </div>
+
+    {
+      posts.length > 0 ? (
+        <>
+          <div id="posts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {posts.map((post) => (
+              <PostCard post={post} />
+            ))}
+          </div>
+          <p
+            id="empty-filter-msg"
+            class="hidden text-center py-16 text-zinc-400 solar-card rounded-2xl"
+          >
+            No posts in this language yet — check back soon!
+          </p>
+        </>
+      ) : (
+        <div class="solar-card rounded-2xl p-12 text-center text-zinc-400">
+          No published posts yet.
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.lang-filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('#posts-grid article[data-lang]');
+  const emptyMsg = document.getElementById('empty-filter-msg');
+
+  const activeClasses = ['bg-amber-500/15', 'text-amber-300', 'border-amber-500/25'];
+  const inactiveClasses = ['text-zinc-400', 'border-transparent'];
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.filter || 'all';
+
+      buttons.forEach((b) => {
+        const isCurrent = b === btn;
+        b.classList.toggle(activeClasses[0], isCurrent);
+        b.classList.toggle(activeClasses[1], isCurrent);
+        b.classList.toggle(activeClasses[2], isCurrent);
+        b.classList.toggle(inactiveClasses[0], !isCurrent);
+        b.classList.toggle(inactiveClasses[1], !isCurrent);
+      });
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = selected === 'all' || card.dataset.lang === selected;
+        card.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+
+      if (emptyMsg) {
+        emptyMsg.classList.toggle('hidden', visible > 0);
+      }
+    });
+  });
+</script>

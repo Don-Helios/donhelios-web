@@ -1,0 +1,76 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, description, lang, category, tags, image } = project.data;
+const summary =
+  description ||
+  (project.body ? project.body.replace(/[#*_>`\[\]()]/g, '').slice(0, 150).trim() + '…' : '');
+---
+
+<article
+  class="solar-card rounded-2xl overflow-hidden flex flex-col group"
+  data-lang={lang}
+>
+  <a href={`/projects/${project.id}/`} class="flex flex-col flex-1">
+    {
+      image ? (
+        <div class="aspect-[16/9] w-full overflow-hidden bg-zinc-900 border-b border-white/[0.06]">
+          <img
+            src={image}
+            alt={title}
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500"
+          />
+        </div>
+      ) : (
+        <div class="aspect-[16/9] w-full bg-gradient-to-br from-amber-500/10 via-zinc-900 to-zinc-950 border-b border-white/[0.06] flex items-center justify-center">
+          <span class="font-mono text-xs tracking-widest uppercase text-amber-400/60">
+            {category || 'Project'}
+          </span>
+        </div>
+      )
+    }
+
+    <div class="p-6 flex flex-col flex-1">
+      <div class="flex items-center gap-2 text-xs font-mono mb-3">
+        <span
+          class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/20 uppercase"
+        >
+          {lang}
+        </span>
+        {category && <span class="text-zinc-400">{category}</span>}
+      </div>
+
+      <h3
+        class="text-xl font-semibold text-zinc-100 group-hover:text-amber-300 transition leading-snug mb-2"
+      >
+        {title}
+      </h3>
+
+      {
+        summary && (
+          <p class="text-sm text-zinc-400 leading-relaxed line-clamp-3 mb-4 flex-1">
+            {summary}
+          </p>
+        )
+      }
+
+      {
+        tags.length > 0 && (
+          <div class="flex flex-wrap gap-1.5 pt-3 mt-auto border-t border-white/[0.05]">
+            {tags.slice(0, 5).map((tag) => (
+              <span class="px-2 py-0.5 text-xs font-mono rounded-md bg-white/[0.04] text-zinc-300">
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </a>
+</article>
