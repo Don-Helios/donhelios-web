@@ -18,38 +18,38 @@ const esCount = projects.filter((p) => p.data.lang === 'es').length;
   <section class="py-6 sm:py-10">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
       <div>
-        <p class="font-mono text-xs uppercase tracking-widest text-amber-400/80 mb-2">
+        <p class="font-mono text-xs uppercase tracking-widest text-amber-600 dark:text-amber-400/80 mb-2">
           Portfolio
         </p>
-        <h1 class="text-3xl sm:text-4xl font-bold text-zinc-50 mb-3">Projects</h1>
-        <p class="text-zinc-400 max-w-xl">
+        <h1 class="text-3xl sm:text-4xl font-bold text-zinc-950 dark:text-zinc-50 mb-3">Projects</h1>
+        <p class="text-zinc-600 dark:text-zinc-400 max-w-xl">
           Cloud builds, personal tools, and lessons learned along the way.
         </p>
       </div>
 
       <div
-        class="inline-flex items-center p-1 rounded-xl bg-[#11131a] border border-white/[0.07] self-start"
+        class="inline-flex items-center p-1 rounded-xl bg-white dark:bg-[#11131a] border border-zinc-900/[0.09] dark:border-white/[0.07] self-start"
         role="group"
         aria-label="Filter projects by language"
       >
         <button
           type="button"
           data-filter="all"
-          class="proj-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono transition bg-amber-500/15 text-amber-300 border border-amber-500/25"
+          class="proj-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono transition bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 dark:border-amber-500/25 cursor-pointer"
         >
           All ({projects.length})
         </button>
         <button
           type="button"
           data-filter="en"
-          class="proj-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono transition text-zinc-400 hover:text-zinc-100 border border-transparent"
+          class="proj-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono transition text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 border border-transparent cursor-pointer"
         >
           EN ({enCount})
         </button>
         <button
           type="button"
           data-filter="es"
-          class="proj-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono transition text-zinc-400 hover:text-zinc-100 border border-transparent"
+          class="proj-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono transition text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 border border-transparent cursor-pointer"
         >
           ES ({esCount})
         </button>
@@ -66,13 +66,13 @@ const esCount = projects.filter((p) => p.data.lang === 'es').length;
           </div>
           <p
             id="empty-proj-msg"
-            class="hidden text-center py-16 text-zinc-400 solar-card rounded-2xl"
+            class="hidden text-center py-16 text-zinc-600 dark:text-zinc-400 solar-card rounded-2xl"
           >
             No projects in this language yet.
           </p>
         </>
       ) : (
-        <div class="solar-card rounded-2xl p-12 text-center text-zinc-400">
+        <div class="solar-card rounded-2xl p-12 text-center text-zinc-600 dark:text-zinc-400">
           No published projects yet.
         </div>
       )
@@ -85,8 +85,8 @@ const esCount = projects.filter((p) => p.data.lang === 'es').length;
   const cards = document.querySelectorAll<HTMLElement>('#projects-grid article[data-lang]');
   const emptyMsg = document.getElementById('empty-proj-msg');
 
-  const activeClasses = ['bg-amber-500/15', 'text-amber-300', 'border-amber-500/25'];
-  const inactiveClasses = ['text-zinc-400', 'border-transparent'];
+  const activeClasses = ['bg-amber-500/15', 'text-amber-800', 'dark:text-amber-300', 'border-amber-500/30', 'dark:border-amber-500/25'];
+  const inactiveClasses = ['text-zinc-600', 'dark:text-zinc-400', 'border-transparent'];
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -94,11 +94,8 @@ const esCount = projects.filter((p) => p.data.lang === 'es').length;
 
       buttons.forEach((b) => {
         const isCurrent = b === btn;
-        b.classList.toggle(activeClasses[0], isCurrent);
-        b.classList.toggle(activeClasses[1], isCurrent);
-        b.classList.toggle(activeClasses[2], isCurrent);
-        b.classList.toggle(inactiveClasses[0], !isCurrent);
-        b.classList.toggle(inactiveClasses[1], !isCurrent);
+        activeClasses.forEach((c) => b.classList.toggle(c, isCurrent));
+        inactiveClasses.forEach((c) => b.classList.toggle(c, !isCurrent));
       });
 
       let visible = 0;

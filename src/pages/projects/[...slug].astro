@@ -26,20 +26,20 @@ const { title, description, pubDate, lang, category, tags, image, repoUrl, liveU
   <article class="max-w-3xl mx-auto py-4 sm:py-8">
     <a
       href="/projects/"
-      class="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-amber-300 transition mb-8"
+      class="inline-flex items-center gap-1.5 text-sm text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-300 transition mb-8"
     >
       <span aria-hidden="true">←</span>
       {lang === 'es' ? 'Volver a proyectos' : 'Back to projects'}
     </a>
 
     <header class="mb-8">
-      <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono text-zinc-400 mb-4">
+      <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4">
         <span
-          class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/20 uppercase"
+          class="px-2 py-0.5 rounded-md bg-amber-500/15 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/30 dark:border-amber-500/20 uppercase"
         >
           {lang}
         </span>
-        {category && <span class="text-zinc-300">{category}</span>}
+        {category && <span class="text-zinc-700 dark:text-zinc-300">{category}</span>}
         {
           pubDate && (
             <>
@@ -50,11 +50,11 @@ const { title, description, pubDate, lang, category, tags, image, repoUrl, liveU
         }
       </div>
 
-      <h1 class="text-3xl sm:text-4xl font-bold text-zinc-50 leading-tight mb-4">
+      <h1 class="text-3xl sm:text-4xl font-bold text-zinc-950 dark:text-zinc-50 leading-tight mb-4">
         {title}
       </h1>
 
-      {description && <p class="text-lg text-zinc-400 leading-relaxed mb-5">{description}</p>}
+      {description && <p class="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">{description}</p>}
 
       {
         (repoUrl || liveUrl) && (
@@ -74,7 +74,7 @@ const { title, description, pubDate, lang, category, tags, image, repoUrl, liveU
                 href={repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-zinc-200 font-medium text-sm transition"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900/[0.04] hover:bg-zinc-900/[0.08] dark:bg-white/[0.05] dark:hover:bg-white/[0.1] border border-zinc-900/[0.1] dark:border-white/[0.08] text-zinc-800 dark:text-zinc-200 font-medium text-sm transition"
               >
                 Source Code ↗
               </a>
@@ -87,7 +87,7 @@ const { title, description, pubDate, lang, category, tags, image, repoUrl, liveU
         tags.length > 0 && (
           <div class="flex flex-wrap gap-2">
             {tags.map((tag) => (
-              <span class="px-2.5 py-1 text-xs font-mono rounded-lg bg-white/[0.04] border border-white/[0.06] text-zinc-300">
+              <span class="px-2.5 py-1 text-xs font-mono rounded-lg bg-zinc-100 dark:bg-white/[0.04] border border-zinc-900/[0.08] dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">
                 #{tag}
               </span>
             ))}
@@ -98,13 +98,13 @@ const { title, description, pubDate, lang, category, tags, image, repoUrl, liveU
 
     {
       image && (
-        <figure class="mb-10 overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-900">
+        <figure class="mb-10 overflow-hidden rounded-2xl border border-zinc-900/[0.08] dark:border-white/[0.08] bg-zinc-100 dark:bg-zinc-900">
           <img src={image} alt={title} class="w-full max-h-[460px] object-cover" />
         </figure>
       )
     }
 
-    <div class="prose prose-invert prose-solarium prose-lg max-w-none">
+    <div class="prose dark:prose-invert prose-solarium prose-lg max-w-none">
       <Content />
     </div>
   </article>

@@ -25,18 +25,18 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
     <div class="flex flex-col-reverse md:flex-row items-center gap-10 md:gap-14">
       <div class="flex-1 text-center md:text-left">
         <div
-          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono tracking-wide mb-6"
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 dark:bg-amber-500/10 border border-amber-500/30 dark:border-amber-500/20 text-amber-800 dark:text-amber-300 text-xs font-mono tracking-wide mb-6"
         >
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500 dark:bg-amber-400"></span>
           CLOUD PORTFOLIO &amp; TECH BLOG
         </div>
 
-        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-50 leading-[1.1] mb-5">
-          Welcome to my <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400">Solarium</span>.
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 leading-[1.1] mb-5">
+          Welcome to my <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 dark:from-amber-300 dark:via-amber-400 dark:to-orange-400">Solarium</span>.
         </h1>
 
-        <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-xl mx-auto md:mx-0 mb-8">
-          <strong class="text-zinc-200 font-medium">I am, as a matter of fact, Don Helios.</strong>
+        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mx-auto md:mx-0 mb-8">
+          <strong class="text-zinc-900 dark:text-zinc-200 font-medium">I am, as a matter of fact, Don Helios.</strong>
           I built this space to document my cloud engineering journey, experiments, and personal
           projects — self-hosted on AWS with automated CI/CD.
         </p>
@@ -44,20 +44,20 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
         <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
           <a
             href="/blog/"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition shadow-[0_0_24px_-6px_rgba(245,158,11,0.6)]"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition shadow-[0_0_24px_-6px_rgba(245,158,11,0.5)]"
           >
             Read the Blog
             <span aria-hidden="true">→</span>
           </a>
           <a
             href="/projects/"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-zinc-200 font-medium text-sm transition"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900/[0.04] hover:bg-zinc-900/[0.08] dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-zinc-900/[0.1] dark:border-white/[0.08] text-zinc-800 dark:text-zinc-200 font-medium text-sm transition"
           >
             View Projects
           </a>
           <a
             href="/about/"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-zinc-400 hover:text-amber-300 font-medium text-sm transition"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-300 font-medium text-sm transition"
           >
             About
           </a>
@@ -66,7 +66,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
 
       <div class="relative shrink-0">
         <div
-          class="absolute -inset-3 rounded-full bg-amber-500/20 blur-2xl pointer-events-none"
+          class="absolute -inset-3 rounded-full bg-amber-400/25 dark:bg-amber-500/20 blur-2xl pointer-events-none"
           aria-hidden="true"
         ></div>
         <img
@@ -74,7 +74,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
           alt={SITE.author}
           width="240"
           height="240"
-          class="relative w-44 h-44 sm:w-56 sm:h-56 rounded-full object-cover ring-2 ring-amber-400/35 shadow-2xl"
+          class="relative w-44 h-44 sm:w-56 sm:h-56 rounded-full object-cover ring-2 ring-amber-500/40 dark:ring-amber-400/35 shadow-2xl"
         />
       </div>
     </div>
@@ -83,17 +83,17 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
   <!-- Latest Blog Posts -->
   {
     posts.length > 0 && (
-      <section class="py-12 border-t border-white/[0.06]">
+      <section class="py-12 border-t border-zinc-900/[0.08] dark:border-white/[0.06]">
         <div class="flex items-end justify-between gap-4 mb-8">
           <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-amber-400/80 mb-1">
+            <p class="font-mono text-xs uppercase tracking-widest text-amber-600 dark:text-amber-400/80 mb-1">
               Writing
             </p>
-            <h2 class="text-2xl sm:text-3xl font-bold text-zinc-100">Latest Posts</h2>
+            <h2 class="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100">Latest Posts</h2>
           </div>
           <a
             href="/blog/"
-            class="text-sm font-medium text-amber-400 hover:text-amber-300 transition shrink-0"
+            class="text-sm font-medium text-amber-600 hover:text-amber-500 dark:text-amber-400 dark:hover:text-amber-300 transition shrink-0"
           >
             All posts →
           </a>
@@ -111,17 +111,17 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
   <!-- Featured Projects -->
   {
     projects.length > 0 && (
-      <section class="py-12 border-t border-white/[0.06]">
+      <section class="py-12 border-t border-zinc-900/[0.08] dark:border-white/[0.06]">
         <div class="flex items-end justify-between gap-4 mb-8">
           <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-amber-400/80 mb-1">
+            <p class="font-mono text-xs uppercase tracking-widest text-amber-600 dark:text-amber-400/80 mb-1">
               Portfolio
             </p>
-            <h2 class="text-2xl sm:text-3xl font-bold text-zinc-100">Projects</h2>
+            <h2 class="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100">Projects</h2>
           </div>
           <a
             href="/projects/"
-            class="text-sm font-medium text-amber-400 hover:text-amber-300 transition shrink-0"
+            class="text-sm font-medium text-amber-600 hover:text-amber-500 dark:text-amber-400 dark:hover:text-amber-300 transition shrink-0"
           >
             All projects →
           </a>
@@ -137,13 +137,13 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
   }
 
   <!-- Contact Strip -->
-  <section class="py-12 border-t border-white/[0.06]">
+  <section class="py-12 border-t border-zinc-900/[0.08] dark:border-white/[0.06]">
     <div class="solar-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
-        <h2 class="text-xl font-semibold text-zinc-100 mb-1.5">
+        <h2 class="text-xl font-semibold text-zinc-900 dark:text-zinc-100 mb-1.5">
           Oh yeah, I pride myself in owning DonHelios.com
         </h2>
-        <p class="text-sm text-zinc-400 max-w-xl">
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-xl">
           Want to talk cloud architecture, collaborate on a project, or make an absurdly generous
           offer for the domain (I probably still won’t sell)? Reach out anytime.
         </p>
@@ -151,7 +151,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
       <div class="flex items-center gap-3 shrink-0">
         <a
           href={`mailto:${SITE.email}`}
-          class="px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-sm font-medium transition"
+          class="px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 dark:border-amber-500/30 text-amber-800 dark:text-amber-300 text-sm font-medium transition"
         >
           Email Me
         </a>
@@ -159,7 +159,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
           href={SITE.github}
           target="_blank"
           rel="noopener noreferrer"
-          class="px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-zinc-200 text-sm font-medium transition"
+          class="px-4 py-2 rounded-xl bg-zinc-900/[0.04] hover:bg-zinc-900/[0.08] dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-zinc-900/[0.1] dark:border-white/[0.08] text-zinc-800 dark:text-zinc-200 text-sm font-medium transition"
         >
           GitHub
         </a>

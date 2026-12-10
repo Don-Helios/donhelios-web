@@ -17,7 +17,7 @@ function isActive(href: string): boolean {
 ---
 
 <header
-  class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-[#0a0b0f]/80 border-b border-white/[0.06]"
+  class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-[#faf8f5]/85 dark:bg-[#0a0b0f]/80 border-b border-zinc-900/[0.08] dark:border-white/[0.06]"
 >
   <nav
     class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between"
@@ -25,7 +25,7 @@ function isActive(href: string): boolean {
   >
     <a href="/" class="flex items-center gap-3 group">
       <span
-        class="relative flex items-center justify-center w-8 h-8 rounded-full bg-amber-500/10 ring-1 ring-amber-400/30 group-hover:ring-amber-400/70 transition"
+        class="relative flex items-center justify-center w-8 h-8 rounded-full bg-amber-500/15 dark:bg-amber-500/10 ring-1 ring-amber-500/40 dark:ring-amber-400/30 group-hover:ring-amber-500 dark:group-hover:ring-amber-400/70 transition"
       >
         <img
           src={SITE.logo}
@@ -35,49 +35,91 @@ function isActive(href: string): boolean {
           height="24"
         />
       </span>
-      <span class="font-display font-semibold text-base tracking-tight text-zinc-100 group-hover:text-amber-300 transition">
+      <span class="font-display font-semibold text-base tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-300 transition">
         {SITE.title}
       </span>
     </a>
 
-    <!-- Desktop nav -->
-    <div class="hidden sm:flex items-center gap-1">
-      {
-        navLinks.map((item) => (
-          <a
-            href={item.href}
-            class:list={[
-              'px-3.5 py-1.5 rounded-lg text-sm font-medium transition',
-              isActive(item.href)
-                ? 'text-amber-300 bg-amber-500/10 ring-1 ring-amber-500/20'
-                : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]',
-            ]}
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </div>
+    <div class="flex items-center gap-1.5">
+      <!-- Desktop nav -->
+      <div class="hidden sm:flex items-center gap-1">
+        {
+          navLinks.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'px-3.5 py-1.5 rounded-lg text-sm font-medium transition',
+                isActive(item.href)
+                  ? 'text-amber-700 dark:text-amber-300 bg-amber-500/15 dark:bg-amber-500/10 ring-1 ring-amber-500/30 dark:ring-amber-500/20'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-900/[0.05] dark:hover:bg-white/[0.04]',
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </div>
 
-    <!-- Mobile toggle -->
-    <button
-      id="mobile-menu-btn"
-      type="button"
-      class="sm:hidden inline-flex items-center justify-center p-2 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] transition"
-      aria-label="Toggle navigation menu"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-    </button>
+      <!-- Light / Dark theme toggle -->
+      <button
+        id="theme-toggle"
+        type="button"
+        class="ml-1 inline-flex items-center justify-center w-9 h-9 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-300 hover:bg-zinc-900/[0.05] dark:hover:bg-white/[0.06] border border-transparent hover:border-zinc-900/[0.08] dark:hover:border-white/[0.08] transition cursor-pointer"
+        aria-label="Toggle light or dark mode"
+        title="Toggle light / dark mode"
+      >
+        <!-- Sun icon (shown in dark mode to switch to light) -->
+        <svg
+          class="hidden dark:block w-[18px] h-[18px]"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+          />
+        </svg>
+        <!-- Moon icon (shown in light mode to switch to dark) -->
+        <svg
+          class="block dark:hidden w-[18px] h-[18px]"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"
+          />
+        </svg>
+      </button>
+
+      <!-- Mobile toggle -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="sm:hidden inline-flex items-center justify-center p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-900/[0.05] dark:hover:bg-white/[0.06] transition"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
   </nav>
 
   <!-- Mobile menu -->
   <div
     id="mobile-menu"
-    class="hidden sm:hidden border-t border-white/[0.06] bg-[#0d0f15]/95 backdrop-blur-md"
+    class="hidden sm:hidden border-t border-zinc-900/[0.08] dark:border-white/[0.06] bg-[#faf8f5]/95 dark:bg-[#0d0f15]/95 backdrop-blur-md"
   >
     <div class="px-5 py-3 flex flex-col gap-1">
       {
@@ -87,8 +129,8 @@ function isActive(href: string): boolean {
             class:list={[
               'px-3 py-2 rounded-lg text-sm font-medium transition',
               isActive(item.href)
-                ? 'text-amber-300 bg-amber-500/10'
-                : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]',
+                ? 'text-amber-700 dark:text-amber-300 bg-amber-500/15 dark:bg-amber-500/10'
+                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/[0.05] dark:hover:bg-white/[0.04]',
             ]}
           >
             {item.label}
@@ -107,6 +149,14 @@ function isActive(href: string): boolean {
       const expanded = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!expanded));
       menu.classList.toggle('hidden');
+    });
+  }
+
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });
   }
 </script>

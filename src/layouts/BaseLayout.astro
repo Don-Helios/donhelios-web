@@ -30,6 +30,16 @@ const ogImageURL = new URL(image, SITE.url);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href={canonicalURL} />
     <link
@@ -65,7 +75,7 @@ const ogImageURL = new URL(image, SITE.url);
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen flex flex-col text-zinc-100 antialiased">
+  <body class="min-h-screen flex flex-col text-zinc-900 dark:text-zinc-100 antialiased">
     <Navbar />
     <main class="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 pt-24 pb-20">
       <slot />

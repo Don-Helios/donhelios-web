@@ -34,54 +34,54 @@ const readMins = getReadingTime(post.body);
   <article class="max-w-3xl mx-auto py-4 sm:py-8">
     <a
       href="/blog/"
-      class="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-amber-300 transition mb-8"
+      class="inline-flex items-center gap-1.5 text-sm text-zinc-600 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-300 transition mb-8"
     >
       <span aria-hidden="true">←</span>
       {lang === 'es' ? 'Volver al blog' : 'Back to blog'}
     </a>
 
     <header class="mb-8">
-      <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono text-zinc-400 mb-4">
+      <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4">
         <span
-          class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/20 uppercase"
+          class="px-2 py-0.5 rounded-md bg-amber-500/15 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/30 dark:border-amber-500/20 uppercase"
         >
           {lang}
         </span>
-        {category && <span class="text-zinc-300">{category}</span>}
+        {category && <span class="text-zinc-700 dark:text-zinc-300">{category}</span>}
         <span aria-hidden="true">·</span>
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
         <span aria-hidden="true">·</span>
         <span>{readMins} min {lang === 'es' ? 'de lectura' : 'read'}</span>
       </div>
 
-      <h1 class="text-3xl sm:text-4xl font-bold text-zinc-50 leading-tight mb-4">
+      <h1 class="text-3xl sm:text-4xl font-bold text-zinc-950 dark:text-zinc-50 leading-tight mb-4">
         {title}
       </h1>
 
-      {description && <p class="text-lg text-zinc-400 leading-relaxed">{description}</p>}
+      {description && <p class="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">{description}</p>}
 
       <p class="mt-4 text-sm text-zinc-500">
-        {lang === 'es' ? 'Por' : 'By'} <span class="text-zinc-300">{author}</span>
+        {lang === 'es' ? 'Por' : 'By'} <span class="text-zinc-800 dark:text-zinc-300">{author}</span>
       </p>
     </header>
 
     {
       image && (
-        <figure class="mb-10 overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-900">
+        <figure class="mb-10 overflow-hidden rounded-2xl border border-zinc-900/[0.08] dark:border-white/[0.08] bg-zinc-100 dark:bg-zinc-900">
           <img src={image} alt={title} class="w-full max-h-[460px] object-cover" />
         </figure>
       )
     }
 
-    <div class="prose prose-invert prose-solarium prose-lg max-w-none">
+    <div class="prose dark:prose-invert prose-solarium prose-lg max-w-none">
       <Content />
     </div>
 
     {
       tags.length > 0 && (
-        <div class="mt-10 pt-6 border-t border-white/[0.06] flex flex-wrap gap-2">
+        <div class="mt-10 pt-6 border-t border-zinc-900/[0.08] dark:border-white/[0.06] flex flex-wrap gap-2">
           {tags.map((tag) => (
-            <span class="px-2.5 py-1 text-xs font-mono rounded-lg bg-white/[0.04] border border-white/[0.06] text-zinc-300">
+            <span class="px-2.5 py-1 text-xs font-mono rounded-lg bg-zinc-100 dark:bg-white/[0.04] border border-zinc-900/[0.08] dark:border-white/[0.06] text-zinc-700 dark:text-zinc-300">
               #{tag}
             </span>
           ))}
@@ -93,12 +93,12 @@ const readMins = getReadingTime(post.body);
       (newerPost || olderPost) && (
         <nav
           aria-label="Post navigation"
-          class="mt-12 pt-8 border-t border-white/[0.06] grid grid-cols-1 sm:grid-cols-2 gap-4"
+          class="mt-12 pt-8 border-t border-zinc-900/[0.08] dark:border-white/[0.06] grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
           {olderPost ? (
             <a href={`/blog/${olderPost.id}/`} class="solar-card rounded-xl p-4 block">
               <span class="text-xs font-mono text-zinc-500 block mb-1">← Previous</span>
-              <span class="text-sm font-medium text-zinc-200">{olderPost.data.title}</span>
+              <span class="text-sm font-medium text-zinc-900 dark:text-zinc-200">{olderPost.data.title}</span>
             </a>
           ) : (
             <div />
@@ -106,7 +106,7 @@ const readMins = getReadingTime(post.body);
           {newerPost && (
             <a href={`/blog/${newerPost.id}/`} class="solar-card rounded-xl p-4 block sm:text-right">
               <span class="text-xs font-mono text-zinc-500 block mb-1">Next →</span>
-              <span class="text-sm font-medium text-zinc-200">{newerPost.data.title}</span>
+              <span class="text-sm font-medium text-zinc-900 dark:text-zinc-200">{newerPost.data.title}</span>
             </a>
           )}
         </nav>
